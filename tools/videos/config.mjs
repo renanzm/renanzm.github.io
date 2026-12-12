@@ -1,7 +1,7 @@
 // Caminhos e utilitários comuns dos scripts de gravação.
 // Tudo pode ser trocado por variáveis de ambiente (ver tools/videos/README.md).
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,8 +24,18 @@ function acharFfmpeg() {
     const noPath = execFileSync('where', ['ffmpeg'], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().split(/\r?\n/)[0].trim();
     if (noPath) return noPath;
   } catch {}
-  const conhecido = join(process.env.LOCALAPPDATA || '', 'hermes/tools/ffmpeg-9.0.1-win32-x64/bin/ffmpeg.exe');
-  if (existsSync(conhecido)) return conhecido;
+  // Instalado pelo winget (Gyan.FFmpeg): o PATH novo só vale em terminais abertos depois
+  const pacotes = join(process.env.LOCALAPPDATA || '', 'Microsoft/WinGet/Packages');
+  if (existsSync(pacotes)) {
+    for (const pacote of readdirSync(pacotes).filter((n) => n.startsWith('Gyan.FFmpeg'))) {
+      for (const versao of readdirSync(join(pacotes, pacote))) {
+        const exe = join(pacotes, pacote, versao, 'bin', 'ffmpeg.exe');
+        if (existsSync(exe)) return exe;
+      }
+    }
+  }
+  const hermes = join(process.env.LOCALAPPDATA || '', 'hermes/tools/ffmpeg-9.0.1-win32-x64/bin/ffmpeg.exe');
+  if (existsSync(hermes)) return hermes;
   return null;
 }
 /** Caminho do ffmpeg, ou null: só os scripts que montam vídeo precisam dele. */

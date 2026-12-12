@@ -13,6 +13,11 @@ data: 2026-12-10
 ordem: 4
 cor: '#c9a46a'
 capa: ../../assets/projetos/apex-armory/site.jpg
+video:
+  src: /videos/apex-armory.mp4
+  poster: /videos/apex-armory.webp
+  largura: 1280
+  altura: 800
 galeria:
   - src: ../../assets/projetos/apex-armory/site.jpg
     legenda: Página inicial do site, com a nova identidade visual

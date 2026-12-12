@@ -11,6 +11,7 @@ const SCRIPTS = {
   soundmod: ['gravar-soundmod.mjs', 180],
   widget: ['gravar-widget.mjs', 120],
   launcher: ['gravar-launcher.mjs', 240],
+  apex: ['gravar-apex.mjs', 150],
   focus: ['gravar-focus.mjs', 120],
   jogo: ['gravar-jogo.mjs', 600],
   'soundmod-python': ['print-soundmod-python.mjs', 120],

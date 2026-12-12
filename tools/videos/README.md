@@ -21,6 +21,7 @@ Depois, confira os arquivos em `public/videos/` e rode `npm run dev` para ver no
 | `focus` | `focus-temp-tool.mp4` | Roda os comandos de verdade e grava um terminal com as saídas | Não |
 | `jogo` | `idle-gas-station.mp4` | Movie Maker do Godot com a ferramenta de cenários do jogo | Sim, por ~1 min |
 | `soundmod-python` | `src/assets/projetos/sound-mod-python.webp` | Print do Sound Mod em Python, rodando o código-fonte | Sim, por ~10 s |
+| `apex` | `apex-armory.mp4` | Sobe o app numa cópia dos dados de demonstração (`apex-demo.mjs`) e grava o painel no Edge headless | Não |
 | `apex-prints` | `src/assets/projetos/apex-armory/` | Copia os prints do README do app e captura a área do cliente no Edge headless, numa cópia dos dados de demonstração (`apex-demo.mjs`) | Não |
 
 Cada script também gera o pôster (`.webp`), o quadro mostrado enquanto o vídeo carrega.
@@ -39,7 +40,7 @@ Cada script também gera o pôster (`.webp`), o quadro mostrado enquanto o víde
 - **launcher:** o `.venv` do app-launcher com PyQt6.
 - **soundmod:** a build em `sound-mod-rs\dist\SoundMod\SoundMod.exe`.
 - **jogo:** Godot 4.7.
-- **apex-prints** e **focus:** Python no PATH (ou a variável `PYTHON`). O apex-prints também precisa da pasta `dados/demo` no repositório do app.
+- **apex**, **apex-prints** e **focus:** Python no PATH (ou a variável `PYTHON`). Os dois do APEX também precisam da pasta `dados/demo` no repositório do app.
 - **soundmod-python:** o `.venv` do sound-mod.
 
 ## Variáveis de ambiente (opcionais)
@@ -49,7 +50,7 @@ Cada script também gera o pôster (`.webp`), o quadro mostrado enquanto o víde
 | `REPOS_DIR` | a pasta acima do `my-site` |
 | `VIDEOS_SAIDA` | `public/videos` |
 | `VIDEOS_TEMP` | `%TEMP%\my-site-videos` |
-| `FFMPEG` | `ffmpeg` do PATH ou o do Hermes em `%LOCALAPPDATA%` |
+| `FFMPEG` | `ffmpeg` do PATH, o do winget (`winget install Gyan.FFmpeg.Essentials`) ou o do Hermes em `%LOCALAPPDATA%` |
 | `GODOT` | `C:\Godot\Godot_v4.7.2-stable_win64.exe` |
 | `EDGE` | o Edge instalado em `Program Files (x86)` |
 | `PYTHON` | `python` |
