@@ -26,15 +26,19 @@ function acharFfmpeg() {
   } catch {}
   const conhecido = join(process.env.LOCALAPPDATA || '', 'hermes/tools/ffmpeg-9.0.1-win32-x64/bin/ffmpeg.exe');
   if (existsSync(conhecido)) return conhecido;
-  throw new Error('ffmpeg não encontrado: instale-o ou defina a variável FFMPEG');
+  return null;
 }
+/** Caminho do ffmpeg, ou null: só os scripts que montam vídeo precisam dele. */
 export const FFMPEG = acharFfmpeg();
 export const GODOT = process.env.GODOT || 'C:/Godot/Godot_v4.7.2-stable_win64.exe';
 export const EDGE = process.env.EDGE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 
 export const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Roda o ffmpeg em silêncio (só mostra erros). */
-export const ff = (args) => execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', ...args]);
+export const ff = (args) => {
+  if (!FFMPEG) throw new Error('ffmpeg não encontrado: instale-o ou defina a variável FFMPEG');
+  return execFileSync(FFMPEG, ['-y', '-hide_banner', '-loglevel', 'error', ...args]);
+};
 /** HWND da janela principal de um processo do Windows. */
 export const hwndDe = (pid) =>
   execFileSync('powershell', ['-NoProfile', '-Command', `(Get-Process -Id ${pid}).MainWindowHandle`]).toString().trim();

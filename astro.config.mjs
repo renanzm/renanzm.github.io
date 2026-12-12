@@ -8,6 +8,10 @@ export default defineConfig({
   // GitHub Pages: o repositório precisa se chamar renanzm.github.io.
   // Se um dia usar domínio próprio (ex.: renanzm.dev), troque aqui.
   site: 'https://renanzm.github.io',
+  // Páginas que mudaram de endereço (o projeto RZ Airsoft virou APEX ARMORY)
+  redirects: {
+    '/projetos/rz-airsoft': '/projetos/apex-armory',
+  },
   // A página inicial é uma ilha React (src/landing); o resto do site continua em Astro
   integrations: [react()],
   vite: {

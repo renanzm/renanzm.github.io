@@ -1,5 +1,5 @@
 // Regrava os mini vídeos dos apps. Uso:
-//   node tools/videos/gravar.mjs rz widget focus      (só alguns)
+//   node tools/videos/gravar.mjs widget focus         (só alguns)
 //   node tools/videos/gravar.mjs todos                 (todos)
 // Veja tools/videos/README.md para o que cada um precisa.
 import { spawnSync } from 'node:child_process';
@@ -11,10 +11,10 @@ const SCRIPTS = {
   soundmod: ['gravar-soundmod.mjs', 180],
   widget: ['gravar-widget.mjs', 120],
   launcher: ['gravar-launcher.mjs', 240],
-  rz: ['gravar-rz.mjs', 150],
   focus: ['gravar-focus.mjs', 120],
   jogo: ['gravar-jogo.mjs', 600],
   'soundmod-python': ['print-soundmod-python.mjs', 120],
+  'apex-prints': ['print-apex.mjs', 150],
 };
 // O Edge headless às vezes para de mandar quadros no meio de uma gravação; repetir resolve
 const TENTATIVAS = 3;
@@ -24,7 +24,7 @@ if (!pedidos.length) {
   console.log(`Uso: node tools/videos/gravar.mjs <${Object.keys(SCRIPTS).join('|')}|todos> ...`);
   process.exit(1);
 }
-if (pedidos.includes('todos')) pedidos = Object.keys(SCRIPTS).filter((k) => k !== 'soundmod-python');
+if (pedidos.includes('todos')) pedidos = Object.keys(SCRIPTS).filter((k) => !['soundmod-python', 'apex-prints'].includes(k));
 const desconhecidos = pedidos.filter((p) => !SCRIPTS[p]);
 if (desconhecidos.length) throw new Error(`não conheço: ${desconhecidos.join(', ')}`);
 
