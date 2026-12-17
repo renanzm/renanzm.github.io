@@ -21,7 +21,7 @@ Depois, confira os arquivos em `public/videos/` e rode `npm run dev` para ver no
 | `focus` | `focus-temp-tool.mp4` | Roda os comandos de verdade e grava um terminal com as saídas | Não |
 | `jogo` | `idle-gas-station.mp4` | Movie Maker do Godot com a ferramenta de cenários do jogo | Sim, por ~1 min |
 | `soundmod-python` | `src/assets/projetos/sound-mod-python.webp` | Print do Sound Mod em Python, rodando o código-fonte | Sim, por ~10 s |
-| `apex` | `apex-armory.mp4` | Sobe o app numa cópia dos dados de demonstração (`apex-demo.mjs`) e grava o painel no Edge headless | Não |
+| `apex` | `apex-armory.mp4` | Sobe o app numa cópia dos dados de demonstração (`apex-demo.mjs`) e grava o painel no Edge headless, com a troca de tema nos dois sentidos | Não |
 | `apex-prints` | `src/assets/projetos/apex-armory/` | Copia os prints do README do app e captura a área do cliente no Edge headless, numa cópia dos dados de demonstração (`apex-demo.mjs`) | Não |
 
 Cada script também gera o pôster (`.webp`), o quadro mostrado enquanto o vídeo carrega.
